@@ -13,8 +13,8 @@ if [ -x "$orca_hook" ]; then
   printf '%s' "$input" | /bin/sh "$orca_hook" >/dev/null 2>&1 &
 fi
 
-# And to Herdr's my-pane bar (model, effort, context and account per pane).
-herdr_hook="$HOME/.config/herdr-app/mods/my-pane/claude-statusline.sh"
+# And to Herdr's shepherdr-pane bar (model, effort, context and account per pane).
+herdr_hook="$HOME/.config/herdr-app/mods/shepherdr-pane/claude-statusline.sh"
 if [ -x "$herdr_hook" ]; then
   printf '%s' "$input" | /bin/sh "$herdr_hook" >/dev/null 2>&1 &
 fi
