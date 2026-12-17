@@ -144,6 +144,15 @@ bindkey '^[[F' end-of-line
 bindkey '^[[4~' end-of-line
 bindkey '^[[3~' delete-char
 
+# Apps started by launchd at login (Herdr) can miss SSH_AUTH_SOCK, leaving
+# their shells without the macOS ssh-agent. Point them at launchd's socket.
+if [[ -z "$SSH_AUTH_SOCK" ]]; then
+  for sock in /private/tmp/com.apple.launchd.*/Listeners(N=); do
+    export SSH_AUTH_SOCK="$sock"
+    break
+  done
+fi
+
 # Add ~/.local/bin to PATH for user-installed binaries
 export PATH="$HOME/.local/bin:$PATH"
 
